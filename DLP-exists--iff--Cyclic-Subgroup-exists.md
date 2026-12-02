@@ -52,6 +52,8 @@ Klaus Hulek — Elementary Algebraic Geometry.    ❌
 > [!IMPORTANT]
 > For **Conceptual Intuitive Grasp**:
 > * Robert Bix — [Conics and Cubics: A Concrete Introduction to Algebraic Curves, 2nd Edition, 2006](https://link.springer.com/book/10.1007/0-387-39273-4)
+> * Avner Ash & Robert Gross - [Elliptic Tales: Curves, Counting, and Number Theory](https://books.google.mk/books?id=42TlrlUv4QcC), Princeton University Press, 2012,
+>   [ISBN: 978-0-691-15119-9](https://press.princeton.edu/books/hardcover/9780691151199/elliptic-tales)
 > * Silverman & Tate — [Rational Points on Elliptic Curves (RPEC), 2nd Edition, 2015](https://www.math.brown.edu/johsilve/RPECHome.html)
 > * Lawrence C. Washington — [Elliptic Curves: Number Theory and Cryptography, 2nd Edition, 2008](https://math.umd.edu/~lcw/ellipticcurves.html) 
 > * Hankerson & Menezes & Vanstone — [Guide to Elliptic Curve Cryptography](https://cacr.uwaterloo.ca/ecc/)
