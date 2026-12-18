@@ -25,10 +25,8 @@ In Elliptic Curve terminology & notation, this is written as:
 
 ## Fundamental Theorem of Abelian Groups
 
-[Fundamental Theorem of Finitely Generated Abelian Groups](https://ncatlab.org/nlab/show/fundamental+theorem+of+finitely+generated+abelian+groups)
-
-It is the **classification theorem** that decomposes *any* finitely generated abelian group into a finite list of cyclic building blocks 
-(a finite torsion part and a finite-rank free abelian part).
+[Fundamental Theorem of Finitely Generated Abelian Groups](https://ncatlab.org/nlab/show/fundamental+theorem+of+finitely+generated+abelian+groups) is the **classification theorem** 
+that decomposes *any* finitely generated abelian group into a finite list of cyclic building blocks (a finite torsion part and a finite-rank free abelian part).
 
 ### Finitely Generated Abelian Groups
 Every finitely generated abelian group $`G`$ is isomorphic to a direct sum of primary cyclic groups and infinite cyclic groups:
@@ -46,14 +44,146 @@ G \cong ℤ^r \oplus ℤ_{d_1} \oplus ℤ_{d_2} \oplus \cdots \oplus ℤ_{d_s} \
 - If $`G`$ is a **finite abelian group**, then $`r = 0`$, and the $`ℤ^r`$ term disappears.
   _(Note: The Mordell–Weil theorem proves that $`E(K)`$ is finitely generated, which then allows you to apply this theorem to get $`E(K)_{\text{tors}} \oplus ℤ^r`$!)_
 
+> [!NOTE]
+> ### Primary Cyclic Form vs. Invariant Factor Form & Notation
+>
+> In the **Fundamental Theorem of Finitely Generated Abelian Groups**:
+>
+> 1. **Primary Decomposition Form:**
+>    
+> ```math
+>   G \cong ℤ^r \oplus ℤ_{p_1^{k_1}} \oplus ℤ_{p_2^{k_2}} \oplus \cdots \oplus ℤ_{p_m^{k_m}}
+>   ```
+> 
+>   - $`p_1, p_2, \dots, p_m`$ are **prime numbers** (not necessarily distinct; e.g., $`ℤ_2 \oplus ℤ_4`$).
+>   - $`k_1, k_2, \dots, k_m \ge 1`$ are positive integer exponents, making each $`p_i^{k_i}`$ a **prime power**.
+>   - $`m`$ is the **total count of prime-power cyclic factors** in the decomposition.
+>     
+> 2. **Converting to Invariant Factor Form (via the Chinese Remainder Theorem):** By the Chinese Remainder Theorem, if $`\gcd(a, b) = 1`$, then $`ℤ_a \oplus ℤ_b \cong ℤ_{ab}`$.
+>    To convert:
+>    - Multiply the **highest power of each distinct prime** together to form the largest factor **$`d_s`$**.
+>    - Multiply the **highest remaining powers of each prime** together to form **$`d_{s-1}`$**, repeating until no prime powers remain.
+>    - _Example:_ $`ℤ_2 \oplus ℤ_4 \oplus ℤ_3 \oplus ℤ_9 \oplus ℤ_5`$
+>      - $`d_2 = 4 \times 9 \times 5 = 180`$ (highest powers of $`2, 3, 5`$)
+>      - $`d_1 = 2 \times 3 = 6`$ (remaining powers of $`2, 3`$)
+>      - Result: $`ℤ_6 \oplus ℤ_{180}`$ (where $`$6 \mid 180`$, and $`s = 2`$ factors).
+>      
+>    - $`d_1, d_2, \dots, d_s`$ are the **invariant factors** satisfying $`d_1 \mid d_2 \mid \cdots \mid d_s`$, and $`s`$ is the **number of invariant factors**
+>      (which equals the minimum number of generators of the torsion subgroup).
+>
+> 3. **How $`ℤ_{d_s} \oplus ℤ_{d_s}`$ became $`ℤ_{n_1} \oplus ℤ_{n_2}`$:**
+>   - The invariant factor theorem gives $`E(K)_{\text{tors}} \cong ℤ_{d_1} \oplus \cdots \oplus ℤ_{d_s}`$.
+>   - Because $`E(K)_{\text{tors}} \subseteq E[d_s] \cong ℤ_{d_s} \oplus ℤ_{d_s}`$, the number of factors $`s`$ can be **at most 2** ($`s \le 2`$).
+>   - If $`s = 2`$, the two factors are $`ℤ_{d_1} \oplus ℤ_{d_2}`$ (with $`d_1 \mid d_2`$).
+>   - If $`s = 1`$ (a cyclic group $`ℤ_{d_1}`$), we write it in the 2-factor template by setting the first factor to trivial ($`ℤ_1 \oplus ℤ_{d_1}`$).
+>   - Relabeling $`(d_1, d_2)`$ as **$`(n_1, n_2)`$** (with $`n_1 \mid n_2`$) gives the standard elliptic curve notation $`ℤ_{n_1} \oplus ℤ_{n_2}`$.
+>
 
-## Hasse Theorem
+## Hasse Theorem (Holds for $`E(𝔽_q)`$ & $`C(𝔽_q)`$)
 
 ```math
 \LARGE {\color{Orange} q+1 - 2√q ≤ \#E(𝔽_q) ≤ q+1 + 2√q}
 ```
 
-## Mordell–Weil theorem
+Hasse Theorem counts the number of points on an elliptic curve over a **finite field** $`𝔽_q`$.
+
+- **Number fields (e.g., $`ℚ`$):** $`\#E(ℚ)`$ is usually **infinite** (whenever rank $`r \ge 1`$), so point-counting bounds like Hasse's don't apply.
+- **Function fields (e.g., $`𝔽_q(t)`$ or $`𝔽_q(C)`$):** Hasse's theorem does not apply directly to $`E(𝔽_q(t))`$ because $`E(𝔽_q(t))`$ can also be infinite.
+- **Local fields (e.g., $`ℝ`$ & $`ℂ`$):** $`E(ℝ)`$ & $`E(ℂ)`$ are _always_ infinite, so Hasse's doesn't apply. Because $`E(ℝ)`$ has uncountably infinitely many points,
+  there is no finite integer $`\#E(ℝ)`$ to bound.
+
+### Measuring the "Size" of $`E(ℚ)`$, $`E(ℂ)`$ & $`E(ℝ)`$
+
+Over $`ℚ`$, size is measured arithmetically via **height** and the **Regulator** (measures density of rational points).
+
+Over $`ℂ`$, size is measured geometrically as a **Covolume** (measures 2D area of fundamental parallelogram).
+
+Over $`ℝ`$, size is measured analytically via its **Real Period ($`\Omega`$)** (measures 1D arc length)
+
+
+
+#### 1. Size of $`E(ℚ)`$ (Beyond Rank): Height and the Regulator
+
+When rank $`r \ge 1`$, $`E(ℚ)`$ has infinitely many points, so we cannot count them directly. Instead, we measure how "spread out" or "dense" those rational points are:
+<!--
+- **Canonical Height ($`\hat{h}(P)`$) — Size of a Single Point:**
+  For a rational point $`P = \left(\frac{a}{b}, \frac{c}{d}\right)`$, its naive height measures the bit-length (number of digits) of its coordinates $`(a, b)`$. The **Néron–Tate canonical height** $`\hat{h}(P)`$ refines this into a true quadratic form where $`\hat{h}(nP) = n^2 \hat{h}(P)`$ and $`\hat{h}(P) = 0 \iff P \in E(ℚ)_{\text{tors}}`$.
+- **Elliptic Regulator ($`\text{Reg}(E/ℚ)`$) — Size/Volume of the Mordell–Weil Lattice:**
+  If $`P_1, P_2, \dots, P_r`$ are the $`r`$ independent generators of infinite order, they form an $`r`$-dimensional lattice under the canonical height pairing $`\langle P_i, P_j \rangle`$. The **Regulator** is the determinant of this pairing matrix:
+  
+```math
+  \text{Reg}(E/ℚ) = \det \left( \langle P_i, P_j \rangle \right)_{1 \le i, j \le r}
+  ```
+
+  - **Geometric meaning:** $`\sqrt{\text{Reg}(E/ℚ)}`$ is the **covolume of the Mordell–Weil lattice**—it measures how sparse the generators are. A **small regulator** means the generators have small coordinates (points are dense and easy to find), while a **large regulator** means the generators have massive numerators and denominators (points are extremely sparse).
+- **Asymptotic Point Counting:** Using the canonical height, we can count how many rational points have height at most $`B`$:
+  
+```math
+  \#\{ P \in E(ℚ) \mid \hat{h}(P) \le B \} \sim c \cdot B^{r/2} \quad (\text{as } B \to \infty)
+  ```
+
+  where the constant \$`c`$ depends directly on $`\#E(ℚ)_{\text{tors}}`$ and $`\text{Reg}(E/ℚ)`$.
+
+#### 2. Size of $`E(ℂ)`$: Covolume of the Period Lattice
+
+Just as $`E(ℝ)`$ has a 1-dimensional length (the real period $`\Omega`$), $`E(ℂ) \cong ℂ/\Lambda`$ is a 2-dimensional torus formed by a lattice $`\Lambda = ℤ\omega_1 \oplus ℤ\omega_2`$. 
+
+Its "size" is the **2D area of its fundamental parallelogram** (the covolume of $`\Lambda`$):
+
+```math
+\text{Area}(E(ℂ)) = \int_{E(ℂ)} \frac{i}{2} \, \omega \wedge \bar{\omega} = \left|\text{Im}(\bar{\omega}_1 \omega_2)\right|
+```
+
+- **$`\omega_1, \omega_2`$:** The two fundamental periods obtained by integrating the invariant differential $`\omega = \frac{dx}{2y}`$ around the two independent loops of the torus.
+- **$`\left|\text{Im}(\bar{\omega}_1 \omega_2)\right|`$:** The Euclidean area of the parallelogram spanned by $`\omega_1`$ and $`\omega_2`$ in the complex plane $`ℂ`$.
+
+#### 3. Size of $`E(ℝ)`$: Real Period
+
+Instead of counting discrete points, we measure the continuous size of $`E(ℝ)`$ via its **Real Period ($`\Omega`$)**,
+obtained by integrating the invariant differential $`\omega = \frac{dx}{2y}`$ over the real locus:
+
+```math
+  \Omega = \int_{E(ℝ)} \left|\frac{dx}{2y}\right|
+  ```
+
+  _(This is an elliptic integral—which is historically how "elliptic curves" got their name.)_
+
+
+### Summary Across All Four Fields
+
+| **Field** | **What is $`E(K)`$?** | **Measure of "Size"** |
+|---|---|---|
+| **$`E(𝔽_q)`$** | Finite group | **Group Order** $`\#E(𝔽_q)`$ _(bounded by Hasse's Theorem)_ |
+| **$`E(ℝ)`$** | 1D circle(s) | **Real Period** $`\Omega$`$ _(1D arc length)_ |
+| **$`E(ℂ)`$** | 2D torus $`ℂ/\Lambda$`$ | **Covolume** $`\|\text{Im}(\bar{\omega}_1 \omega_2)\|`$ _(2D area of fundamental parallelogram)_ |
+| **$`E(ℚ)`$** | Countable lattice $`E_{\text{tors}} \oplus ℤ^r`$ | **Rank $`r`$** + **Regulator** $`\text{Reg}(E/ℚ)`$ _(lattice covolume / point density)_ |
+
+_(Note: In the **Birch and Swinnerton-Dyer (BSD) Conjecture**, all three invariants—the Real Period $`\Omega`$, the Regulator $`\text{Reg}(E/ℚ)`$, and $`\#E(ℚ)_{\text{tors}}`$—appear together in the formula for the leading Taylor coefficient of the curve's $`L`$-function.)_
+
+
+
+### Master Comparison of Elliptic Curves Across Fields
+
+| **Property / Notion of "Size"** | **Finite Field $`𝔽_q`$** | **Number Field $`ℚ`$** | **Rational Function Field $`𝔽_q(t)`$** | **Curve Function Field $`𝔽_q(C)`$** | **Real Numbers $`ℝ`$** | **Complex Numbers $`ℂ`$** |
+|---|---|---|---|---|---|---|
+| **Field Type** | Finite field | Global field (Number field) | Global field (Genus-0 function field) | Global field (Genus-$`g`$ function field) | Archimedean local field | Archimedean local field (Alg. closed) |
+| **Group Structure $`E(K)`$** | Finite abelian: $`ℤ_{n_1} \oplus ℤ_{n_2}`$ ($`n_1 \mid n_2`$) | Finitely generated: $`E(ℚ)_{\text{tors}} \oplus ℤ^r`$ | Finitely generated: $`E(𝔽_q(t))_{\text{tors}} \oplus ℤ^r`$ | Finitely generated: $`E(𝔽_q(C))_{\text{tors}} \oplus ℤ^r`$ | Real 1D Lie group: $`S^1`$ or $`S^1 \times ℤ_2`$ | Complex 1D Lie group (2D torus): $`ℂ/\Lambda`$ |
+| **Cardinality** | **Finite** | **Countable** (Finite if $`r=0`$; infinite if $`r \ge 1`$) | **Countable** (Finite if $`r=0`$; infinite if $`r \ge 1`$) | **Countable** (Finite if $`r=0`$; infinite if $`r \ge 1`$) | **Uncountable** ($`𝔠`$) | **Uncountable** ($`𝔠`$) |
+| **Mordell–Weil Rank ($`ℤ`$-generators)** | $`0`$ | Finite integer $`r \ge 0`$ | Finite integer $`r \ge 0`$ | Finite integer $`r \ge 0`$ | **Infinite** ($`\infty`$, not finitely generated) | **Infinite** ($`\infty`$, not finitely generated) |
+| **Torsion Subgroup $`E(K)_{\text{tors}}`$** | Full group $`E(𝔽_q)`$ ($`\le 2`$ generators) | **Finite** ($`\le 2`$ generators; $`\le 16`$ pts by Mazur) | **Finite** ($`\le 2`$ generators) | **Finite** ($`\le 2`$ generators) | **Countably Infinite:** $`ℚ/ℤ`$ or $`(ℚ/ℤ) \times ℤ_2`$ | **Countably Infinite:** $`(ℚ/ℤ)^2`$ |
+| **Manifold / Geometric Dimension** | $`0`$ (Discrete points) | $`0`$ (Discrete points) | $`0`$ over $`𝔽_q(t)`$ _(Elliptic surface over $`ℙ^1`$)_ | $`0`$ over $`𝔽_q(C)`$ _(Elliptic surface over $`C`$)_ | **$`1`$** (Real 1D curve / circle(s)) | **$`2`$** (Real 2D torus / Complex 1D) |
+| **Primary Measure of "Size"** | **Group Order** $`\#E(𝔽_q)`$ | **Rank $`r`$** + **Regulator** $`\text{Reg}(E/ℚ) \in ℝ_{>0}`$ | **Rank $`r`$** + **Regulator** $`\text{Reg}(E/𝔽_q(t)) \in ℚ_{>0}`$ | **Rank $`r`$** + **Regulator** $`\text{Reg}(E/𝔽_q(C)) \in ℚ_{>0}`$ | **Real Period** $`\Omega = \int_{E(ℝ)} \left\|\frac{dx}{2y}\right\|`$ (1D arc length) | **Covolume** $`\left\|\text{Im}(\bar{\omega}_1 \omega_2)\right\|`$ (2D lattice area) |
+| **Point "Size" (Canonical Height $`\hat{h}(P)`$)** | Trivial ($`\hat{h}(P) = 0`$ for all $`P`$) | Archimedean bit-length (digits of coordinates) | Polynomial degree in $`t`$ | Number of poles on $`C`$ (intersection number) | N/A (Continuous manifold) | N/A (Continuous manifold) |
+| **Governing Bound / Theorem** | **Hasse's Theorem:** $`\left\|\#E(𝔽_q) - (q+1)\right\| \le 2√q`$ | **Mordell–Weil** + **Mazur's Theorem** + **BSD Conjecture** _(Open)_ | **Mordell–Weil** + **Function-Field BSD** _(Proven for $`r_{\text{an}} = r_{\text{alg}}`$)_ | **Mordell–Weil** + **Function-Field BSD** _(Proven for $`r_{\text{an}} = r_{\text{alg}}`$)_ | Classification of real 1D compact Lie groups | Uniformization Theorem ($`E(ℂ) \cong ℂ/\Lambda`$) |
+
+-->
+
+ ### Hasse–Weil bound 
+ 
+ Hasse's theorem (generalized by André Weil to the **Hasse–Weil bound**) applies to counting points on a curve $`C`$ _defined over **$`𝔽_q`$**_ 
+ (giving $`\left|\#C(𝔽_q) - (q+1)\right| \le 2g√q`$ for genus $`g`$).
+
+## Mordell–Weil Theorem (Holds for Elliptic Curves (and Jacobians of Higher-Genus Curves) over any Global Field $`K`$ (Number Fields, Function Fields))
 
 For an abelian variety $`A`$ (such as an elliptic curve $`E`$) defined over a number field $`K`$ (such as the rational numbers $`ℚ`$), 
 the group of $`K`$-rational points $`E(K)`$ is a **finitely generated abelian group**:
@@ -66,7 +196,138 @@ the group of $`K`$-rational points $`E(K)`$ is a **finitely generated abelian gr
 - **$`ℤ^r`$**: The **free abelian part**, where the non-negative integer $`r \ge 0`$ is the **rank** of the elliptic curve
   (representing $`r`$ independent generators of infinite order).
 
-## Mazur's Torsion Theorem
+- **Number fields & Function fields:** **Yes**, the Mordell–Weil theorem holds for **global fields**, which include _both_ number fields (finite extensions of $`ℚ`$)
+  and function fields of curves over finite fields (like $`𝔽_q(t)`$ or $`𝔽_q(C)`$). _(Caveat: For function fields over infinite fields like $`ℂ(t)`$,
+  a technical condition called the "Chow trace" is required.)_
+- **Finite fields ($`E(𝔽_q)`$):** Formally, $`𝔽_q`$ is a finite field (not a global field), so Mordell–Weil is stated for global fields. However, practically speaking,
+  because $`E(𝔽_q)`$ is already finite, it trivially satisfies the conclusion $`E(𝔽_q) \cong E(𝔽_q)_{\text{tors}} \oplus ℤ^0`$ with rank **$`r = 0`$**.
+
+
+> [!IMPORTANT]
+> 
+> ### Are $`ℝ`$ & $`ℂ`$ number fields like $`ℚ`$?
+>
+> **No.** A **number field** is defined strictly as a **finite-degree** field extension of $`ℚ`$ (i.e., $`[K : ℚ] < \infty`$).
+>
+> - $`ℚ(√2)`$ or $`ℚ(i)`$ are number fields (degree 2 over $`ℚ`$).
+> - $`ℝ`$ and $`ℂ`$ are **infinite-degree** extensions of $`ℚ`$ (they are uncountable, whereas every number field is countable).
+>   They are called _local fields_ (specifically, Archimedean completions of $`ℚ`$), not number fields.
+> - Hence, $`E(ℝ)`$ and $`E(ℂ)`$ are **uncountable** groups and are **not** finitely generated. And since finite groups _must be_ finitely generated, they're always _infinite_.
+
+### Higher-Genus Curves ($`g \ge 2`$): Jacobians, Mordell–Weil, and Faltings' Theorem
+
+#### 1. Why Mordell–Weil Does Not Apply Directly to the Curve $`C`$
+- **No Group Law:** For genus $`g = 1`$ (elliptic curves), the chord-and-tangent rule gives the points $`E(K)`$ an abelian group structure. For curves of genus $`g \ge 2`$ (such as hyperelliptic or superelliptic curves), **there is no natural group law** on the points $`C(K)`$—adding two points on the curve does not yield a third point on the curve. Because Mordell–Weil is a theorem about groups, it cannot be stated for $`C(K)`$ directly.
+
+#### 2. Where Mordell–Weil _Does_ Apply: The Jacobian Variety $`J(C)`$
+Weil's generalization proves that **Mordell–Weil holds for any abelian variety $`A`$** over a global field $`K`$ (such as $`ℚ`$ or $`𝔽_q(t)`$):
+
+```math
+A(K) \cong A(K)_{\text{tors}} \oplus ℤ^r
+```
+
+For a smooth projective curve $`C`$ of genus $`g \ge 2`$, we associate it with its **Jacobian variety $`J(C)`$** (a $`g`$-dimensional abelian variety whose elements are degree-$`0`$ divisor classes on $`C`$). Applying Mordell–Weil to $`J(C)`$ gives:
+
+```math
+J(C)(K) \cong J(C)(K)_{\text{tors}} \oplus ℤ^r
+```
+
+- **Rank $`r`$:** Just like elliptic curves, $`J(C)(K)`$ has a finite rank $`r \ge 0`$ of independent infinite-order generators.
+- **Torsion Generators ($`\le 2g`$):** Because $`J[m] \cong (ℤ_m)^{2g}`$, the finite torsion subgroup $`J(C)(K)_{\text{tors}}`$ can have **up to $`2g`$ independent generators** (instead of at most $`2`$). _(Note: Over $`ℚ`$, there is **no known analog of Mazur's Theorem** for $`g \ge 2`$—finding a uniform bound on $`\#J(C)(ℚ)_{\text{tors}}`$ remains an open problem.)_
+
+#### 3. What Governs the Rational Points on $`C(K)`$ Itself?
+Rational solutions directly on a higher-genus curve $`C`$ over a number field $`K`$ are governed by **Faltings' Theorem** (formerly _Mordell's Conjecture_, proven in 1983):
+
+- For any smooth curve $`C`$ of genus $`g \ge 2`$ over a number field $`K`$, **the set of rational points $`C(K)`$ is always finite**.
+- **Key Contrast:** Even if the Jacobian $`J(C)(ℚ)`$ has positive rank $`r \ge 1`$ (meaning $`J(C)(ℚ)`$ contains _infinitely_ many divisor classes), its intersection with the embedded curve $`C(ℚ) \hookrightarrow J(C)(ℚ)`$ is **always finite**.
+
+
+### The Trichotomy of Curves ($`g = 0`$, $`g = 1`$, $`g \ge 2`$)
+
+In arithmetic and algebraic geometry, smooth projective curves split cleanly into three fundamental regimes depending on their genus $`g`$:
+
+| **Property** | **Genus $`g = 0`$ (Rational Curves)** | **Genus $`g = 1`$ (Elliptic Curves)** | **Genus $`g \ge 2`$ (Higher-Genus Curves)** |
+|---|---|---|---|
+| **Examples** | Lines, conics ($`x^2 + y^2 = 1`$), $`ℙ^1`$ | Weierstrass cubics ($`y^2 = x^3 + ax + b`$) | Hyperelliptic, superelliptic, Fermat curves ($`x^n + y^n = z^n, n \ge 4`$) |
+| **Complex Geometry ($`ℂ`$)** | Sphere ($`S^2`$) — **Positive** curvature | Torus ($`S^1 \times S^1`$) — **Zero** (flat) curvature | $`g`$-holed torus — **Negative** (hyperbolic) curvature |
+| **Group Law on $`C(K)`$?** | **No** (though $`ℙ^1 \setminus \{\infty\} \cong 𝔸^1`$ is additive) | **Yes** (provided $`C(K)`$ has at least one rational point $`𝓞`$) | **No** (must pass to the $`g`$-dimensional Jacobian $`J(C)`$) |
+| **Rational Points over $`ℚ`$** | **$`0`$ or Infinitely Many** _(If $`C(ℚ) \neq \emptyset`$, then $`C \cong ℙ^1`$ over $`ℚ`$; checked via Hasse–Minkowski)_ | **Finite or Infinitely Many** _(Governed by **Mordell–Weil**: $`E(ℚ) \cong E(ℚ)_{\text{tors}} \oplus ℤ^r`$)_ | **Always Finite** _(Governed by **Faltings' Theorem**, even if $`J(C)(ℚ)`$ is infinite)_ |
+| **Rational Points over $`𝔽_q`$** | **Always $`q + 1`$ points** _(A smooth genus-$`0`$ curve over $`𝔽_q`$ always has a rational point, so $`C \cong ℙ^1`$)_ | **Bounded by Hasse's Theorem:** $`\|\#E(𝔽_q) - (q + 1)\| \le 2√q`$ _(Always $`\ge 1`$ point)_ | **Bounded by Hasse–Weil Bound:** $`\|\#C(𝔽_q) - (q + 1)\| \le 2g√q`$ _(Can be $`0`$ if $`q`$ is small)_ |
+| **Jacobian Dimension** | $`0`$ (Trivial Jacobian) | $`1`$ ($`J(E) \cong E`$, the curve is its own Jacobian) | $`g`$ ($`J(C)`$ is a $`g`$-dimensional abelian variety) |
+
+### Key Takeaways from the Trichotomy
+- **Why $`g = 1`$ is special:** Genus $`1`$ is the **_only_** genus where a smooth projective curve is simultaneously a group variety ($`J(E) \cong E`$) and can have either finitely many or infinitely many rational points over $`ℚ`$.
+- **Over $`𝔽_q`$, Hasse's Theorem generalizes seamlessly:** Hasse's bound for elliptic curves ($`g = 1`$) is simply the $`g = 1`$ special case of the **Hasse–Weil bound** $`\left|\#C(𝔽_q) - (q + 1)\right| \le 2g√q`$ (which even gives $`\#C(𝔽_q) = q + 1`$ when you plug in $`g = 0`$).
+
+
+> [!NOTE]
+> 
+> ## Mordell vs. Mordell–Weil vs. Faltings' Theorem
+>
+> **Faltings' Theorem is not a generalization of Mordell–Weil**—they are two distinct theorems about different types of objects, and Faltings' Theorem
+> applies **_only_** to curves of genus $`g \ge 2`$.
+>
+> ### 1. What Each Theorem Covers
+> - **Mordell's Theorem (1922):** Applies strictly to **elliptic curves ($`g = 1`$)** over $`ℚ`$.
+>   - _Conclusion:_ $`E(ℚ)`$ is a finitely generated abelian group.
+> - **Mordell–Weil Theorem (1928):** Weil generalized Mordell's theorem in **two** directions:
+>   1. From elliptic curves ($`g = 1`$) to **any abelian variety $`A`$** of any dimension $`d \ge 1`$
+>      (covering $`E`$ when $`g = 1`$, and Jacobians $`J(C)`$ when $`g \ge 2`$).
+>   2. From $`ℚ`$ to **any global field $`K`$** (any number field or function field over $`𝔽_q`$).
+>   - _Conclusion:_ $`A(K)`$ is a finitely generated abelian group ($`A(K) \cong A(K)_{\text{tors}} \oplus ℤ^r`$).
+> - **Faltings' Theorem (1983 — formerly Mordell's Conjecture):** Applies **strictly to curves $`C`$ of genus $`g \ge 2`$** over a number field $`K`$
+>   (it does **_not_** hold for $`g = 0`$ or $`g = 1`$, which can have infinitely many rational points).
+>  - _Conclusion:_ The set of rational points $`C(K)`$ is **finite**.
+>
+> ### 2. How They Differ and Work Together
+> - **Different Objects (Groups vs. Curves):** Mordell–Weil is a theorem about **groups** (abelian varieties $`A`$). For $`g \ge 2`$, a curve $`C`$ is not a group,
+>   so Mordell–Weil cannot apply to $`C`$ directly—it applies to its Jacobian $`J(C)`$. Faltings' Theorem is about the **curve $`C`$ itself** (a set of points, not a group).
+> - **Different Conclusions (Finite Generation vs. Finiteness):** Mordell–Weil allows _infinitely many_ points (generated by a finite basis of rank $`r`$),
+>   whereas Faltings' Theorem proves the point set $`C(K)`$ is strictly _finite_.
+> - **How Faltings' Builds on Mordell–Weil:** Because $`C`$ embeds inside its Jacobian ($`C \hookrightarrow J(C)`$), and Mordell–Weil tells us that $`J(C)(K)`$ is a finitely
+>   generated group, Faltings' Theorem proves that **intersecting the curve $`C`$ ($`g \ge 2`$) with the finitely generated group $`J(C)(K)`$ yields only finitely many points.**
+>
+> | **Object / Setting** | **Governing Theorem** | **Conclusion** |
+> |---|---|---|
+> | Genus $`g = 1`$ curve $`E(K)`$ | **Mordell–Weil** | Finitely generated group (finite or infinite points) |
+> | Genus $`g \ge 2`$ Jacobian $`J(C)(K)`$ | **Mordell–Weil** | Finitely generated group (finite or infinite divisor classes) |
+> | Genus $`g \ge 2`$ curve $`C(K)`$ | **Faltings' Theorem** | Always **finite** set of points |
+>
+> ---
+>
+> ## The Mordell–Lang Conjecture (Now a Theorem)
+>
+> Formulated by Serge Lang in the 1960s (and proven in full in characteristic $`0`$ by Faltings, Vojta, and McQuillan in the 1990s),
+> the **Mordell–Lang Theorem** is the grand unification that genuinely generalizes both **Mordell–Weil** and **Faltings' Theorem**.
+>
+> ### Statement of the Theorem
+> Let $`A`$ be an abelian variety (or more generally, a semi-abelian variety) over $`ℂ`$, let $`X \subseteq A`$ be any closed algebraic subvariety, and
+> let $`\Gamma \subseteq A(ℂ)`$ be any **finitely generated subgroup**. Then:
+>
+> ```math
+> X \cap \Gamma = \bigcup_{i=1}^{m} (\gamma_i + \Gamma_i)
+> ```
+>
+> where each $`\gamma_i + \Gamma_i`$ is a **coset** of a subgroup $`\Gamma_i \subseteq \Gamma`$ such that the Zariski closure of $`\gamma_i + \Gamma_i`$ is
+> a translate of an **abelian subvariety** contained inside $`X`$.
+>
+> - **In plain English:** When you intersect a geometric subvariety $`X`$ with a finitely generated group $`\Gamma`$, you can **_only_** get infinitely many points if
+>   $`X`$ contains a shifted copy of a smaller group variety (like an elliptic curve or torus). Otherwise, the intersection is finite.
+>
+> ### How Mordell–Lang Unifies Everything
+> 1. **Recovers Faltings' Theorem:**
+>   - Set $`A = J(C)`$ for a curve $`C`$ of genus $`g \ge 2`$ over a number field $`K`$.
+>   - Set $`X = C \hookrightarrow J(C)`$ (the curve embedded in its Jacobian).
+>   - Set $`\Gamma = J(C)(K)`$, which is **finitely generated by the Mordell–Weil Theorem**.
+>   - Because $`C`$ is a curve of genus $`g \ge 2`$, it contains no positive-dimensional abelian subvarieties (no translates of elliptic curves or
+>     higher-dimensional abelian varieties). Thus, the only cosets inside $`C`$ are $`0`$-dimensional points, forcing $`C \cap J(C)(K) = C(K)`$ to be a **finite union of points**.
+> 2. **Recovers the Manin–Mumford Conjecture (Raynaud's Theorem):**
+>   - If instead of a finitely generated group $`\Gamma`$, you take $`\Gamma = A(ℂ)_{\text{tors}}`$ (the full torsion subgroup, which is infinite),
+>     the exact same conclusion holds: $`X \cap A(ℂ)_{\text{tors}}`$ is a finite union of torsion cosets. For a curve $`C`$ of genus $`g \ge 2`$,
+>     this proves $`C`$ contains **only finitely many torsion points** of $`J(C)`$.
+>
+
+## Mazur's Torsion Theorem (Strictly Over $`ℚ`$)
 
 For any elliptic curve $`E`$ defined over the rational numbers $`ℚ`$, its torsion subgroup $`E(ℚ)_{\text{tors}}`$ is isomorphic to **one of only 15 possible groups**:
 
@@ -83,15 +344,22 @@ E(ℚ)_{\text{tors}} \cong
 - Notice that $`E(ℚ)_{\text{tors}}`$ always has **at most 2 generators**, just like $`E(𝔽_q)`$.
 - **Key Contrast ($`ℚ`$ vs. $`𝔽_q`$):** While $`E(ℚ)_{\text{tors}}`$ can have at most $`16`$ points (achieved by $`ℤ_2 \oplus ℤ_8`$),
   the size of $`E(𝔽_q)`$ over finite fields grows proportionally with $`q`$ (bounded by Hasse's Theorem: $`\left| \#E(𝔽_q) - (q + 1) \right| \le 2√q`$).
+- Mazur's Theorem applies **strictly to elliptic curves over the rational numbers $`ℚ`$** (it says nothing about $`E(𝔽_q)`$).
+
+### Mazur's Theorem: 15 Groups, 12 Orders, and the Number 12
+
+- **12 possible group orders:** **Yes**, computing the sizes of Mazur's 15 groups yields:
+  - Cyclic groups $`ℤ_n`$ ($`n \in \{1..10, 12\}`$): **$`\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12\}`$** (11 sizes).
+  - Non-cyclic groups $`ℤ_2 \oplus ℤ_{2n}`$ ($`n \in \{1, 2, 3, 4\}`$): **$`\{4, 8, 12, 16\}`$** (4 sizes).
+  - Taking the union gives exactly **12 possible group orders**: **$`\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16\}`$**. This is an immediate **corollary** of Mazur's theorem.
+- **Why 12 is both the max cyclic group size and max single-point order:** Because $`E(ℚ)_{\text{tors}}`$ is abelian, the maximum order of any single point (the group's exponent) occurs in the largest cyclic group ($`ℤ_{12}`$). Even in the larger non-cyclic group $`ℤ_2 \oplus ℤ_8`$ (size 16), every point has order dividing $`8`$.
+- **Is the _count_ of 12 distinct sizes related to the max point order being 12?** **No, that is purely an arithmetic coincidence.** The count of 12 distinct sizes simply comes from inclusion-exclusion on the two lists ($`11 \text{ cyclic} + 4 \text{ non-cyclic} - 3 \text{ overlaps } \{4, 8, 12\} = 12`$).
+
 
 ## Why Finite-Order (Torsion) Subgroups Have at Most 2 Generators
 
-**Yes**, the **Fundamental Theorem of Finitely Generated Abelian Groups** (often shortened to the Fundamental Theorem of Abelian Groups) is the exact classification theorem 
-that breaks down any finitely generated abelian group into cyclic building blocks:
-
-```math
-G \cong ℤ^r \oplus ℤ_{d_1} \oplus ℤ_{d_2} \oplus \cdots \oplus ℤ_{d_s} \quad (\text{where } d_1 \mid d_2 \mid \cdots \mid d_s)
-```
+The rule that finite-order subgroups of elliptic curves have **at most 2 independent generators** is not a general group theory rule. 
+It is derived from the $`m`$-Torsion Subgroup Structure of an Elliptic Curve.
 
 ### The Underlying Theorem: Structure of the $`m`$-Torsion Subgroup
 There isn't a single standalone "2-generator theorem" named after one person—instead, the limit of **at most 2 finite-order generators** comes from the **Structure of the 
@@ -122,6 +390,41 @@ _(for any integer $`m \ge 1`$ coprime to the characteristic of the field $`K`$).
   E(K)_{\text{tors}} \cong ℤ_{n_1} \oplus ℤ_{n_2} \quad (\text{where } n_1 \mid n_2)
   ```
   _(Note: If $`n_1 = 1`$, the group is cyclic with 1 generator; if $`n_1 > 1`$, it requires 2 independent generators.)_
+
+
+> [!NOTE]
+> - Over $`𝔽_q`$, every point has finite order ($`E(𝔽_q) = E(𝔽_q)_{\text{tors}}`$), so **$`E(𝔽_q)`$ always has at most 2 independent generators**
+>   ($`1`$ if $`n_1 = 1`$, or $`2`$ if $`n_1 > 1`$).
+> - Over $`ℚ`$, **$`E(ℚ)_{\text{tors}}`$ always has at most 2 independent generators**, while the full group $`E(ℚ)`$ has $`2 + r`$ generators at most:
+>   - **At most $`2`$** finite-order (torsion) generators, which generate $`E(ℚ)_{\text{tors}}`$.
+>   - **Exactly $`r`$** **_independent_** infinite-order generators, where $`r`$ is the rank.
+
+> [!NOTE]
+> ### What is $`E[m]`$, why is it $`ℤ_m \oplus ℤ_m`$, and does "$`\le 2`$ torsion generators" hold for all fields & higher-genus curves?
+>
+> - **Definition of the $`m`$-torsion subgroup ($`E[m]`$):** The set of all points on the curve (over the algebraic closure $`\overline{K}`$) whose order divides $`m`$:
+>   
+> ```math
+>  E[m] = \{ P \in E(\overline{K}) \mid [m]P = 𝓞 \}
+>  ```
+> 
+> - **Why $`E[m] \cong ℤ_m \oplus ℤ_m`$:** Over $`ℂ`$, $`E(ℂ) \cong ℂ / \Lambda`$ where $`\Lambda = ℤ\omega_1 \oplus ℤ\omega_2`$ is a 2D lattice (a torus).
+>   Points where $`mP \in \Lambda`$ have the form $`\frac{a}{m}\omega_1 + \frac{b}{m}\omega_2`$ for $`a, b \in \{0, 1, \dots, m-1\}`$,
+>   giving $`m`$ choices for $`a`$ and $`m`$ choices for $`b`$ ($`ℤ_m \oplus ℤ_m`$).
+> - **Does "$`\le 2`$ torsion generators" hold for ECs over _any_ field $`K`$?** **Yes.** Whether $`K`$ is $`𝔽_q, ℚ, ℝ, ℂ, 𝔽_q(t),`$ or $`𝔽_q(C)`$,
+>   the torsion subgroup $`E(K)_{\text{tors}}`$ is a subgroup of $`E(\overline{K})_{\text{tors}}`$, so it **always has at most 2 torsion generators**.
+> - **Base curve $`C`$ vs. elliptic curve $`E`$ in $`𝔽_q(C)`$:** For an elliptic curve $`E`$ over $`𝔽_q(C)`$, $`C`$ can be **any smooth, irreducible algebraic projective
+>   curve of any genus $`g \ge 0`$** (irreducibility ensures $`𝔽_q(C)`$ is a field). Geometrically, $`E / 𝔽_q(C)`$ corresponds to an elliptic surface fibered over $`C`$.
+>   Because $`E`$ itself is still genus 1, the $`E[m]`$ bound still gives **at most 2 torsion generators** for $`E(𝔽_q(C))_{\text{tors}}`$, and Mordell–Weil theorem still applies.
+> - **Does it hold for higher-genus curves (hyperelliptic / superelliptic)?** **No.** Higher-genus curves ($`g \ge 2`$) do not form groups themselves; instead, their **Jacobian
+>   variety** $`J(C)`$ is a $`g`$-dimensional torus ($`ℂ^g / \Lambda`$, where $`\Lambda \cong ℤ^{2g}`$). Thus, the $`m`$-torsion of a genus-$`g`$ Jacobian is:
+>  
+> ```math
+>  J[m] \cong (ℤ_m)^{2g}
+>  ```
+>
+> So a genus-$`g`$ curve's Jacobian can have up to **$`2g`$ independent torsion generators** (e.g., up to 4 for genus-2 hyperelliptic curves).
+>
 
 ---
 
@@ -1882,7 +2185,7 @@ In real-world cryptography, attackers rarely solve $`2^{126}`$ math operations; 
 - **Constant-Time Arithmetic (`ladder`):** Curve25519 uses a Montgomery curve form ($`y^2 = x^3 + 486662x^2 + x`$) that supports $`x`$-coordinate-only multiplication via the **Montgomery ladder**. Every step performs the exact same operations regardless of secret key bits, naturally preventing **timing and cache side-channel attacks**. Standard Short Weierstrass formulas on secp256k1 use conditional branches (`if/else`) that leak secret bits unless heavily hardened.
 - **Exception-Free Formulas (`complete`):** On secp256k1, adding two distinct points ($`P + Q`$) uses a different formula than doubling a point ($`P + P`$), and adding opposite points ($`P + (-P)`$) hits the point at infinity $`𝓞`$. Missing any corner case causes crashes or key leaks. Curve25519 (and its Edwards twin **Ed25519**) has **complete addition laws**—one single formula works for every possible input with zero exceptions.
 - **Zero Public-Key Validation (`invalid-curve attacks`):** For secp256k1, a naive library that forgets to check whether an incoming $`(x, y)`$ point actually satisfies $`y^2 \equiv x^3 + 7 \pmod p`$ can be tricked into doing math on a weak curve and leaking its private key. For Curve25519, **every 32-byte string** is a valid $`x`$-coordinate on either the main curve or its equally secure quadratic twist, making invalid-curve attacks impossible.
-- **Special Automorphisms (`disc`):** Because secp256k1 has $`a = 0`$, it possesses special algebraic symmetries (Koblitz endomorphisms). While these speed up legitimate math, they also give attackers a small speedup (roughly $`\sqrt{2}`$ to $`\sqrt{6}`$) in Pollard's rho algorithm, shaving ~1–2 bits off its theoretical security.
+- **Special Automorphisms (`disc`):** Because secp256k1 has $`a = 0`$, it possesses special algebraic symmetries (Koblitz endomorphisms). While these speed up legitimate math, they also give attackers a small speedup (roughly $`√2`$ to $`√6`$) in Pollard's rho algorithm, shaving ~1–2 bits off its theoretical security.
 - **Safer Default Signatures (EdDSA vs. ECDSA):** secp256k1 is traditionally used with **ECDSA**, where reusing or slightly biasing a random nonce $`k`$ immediately exposes the private key. Curve25519 (**Ed25519**) uses **deterministic nonces** by default, removing random-number-generator failures.
 
 ### 3. Where secp256k1 Actually Has the Advantage ($`h = 1`$)
